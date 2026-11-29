@@ -1322,8 +1322,17 @@ def _host_panel_stats(start, end):
             conn.close()
     except Exception:
         pass
+    locs = {}
+    known_locs = set()
+    try:
+        locs = _geolocate(list(ips.keys()))
+        _st, _fr, _old = _load_loc_state()
+        known_locs = set(_st.get("known_locs") or [])
+    except Exception:
+        pass
     return {"ok": ok,
-            "ok_ips": [{"ip": ip, "count": c, "known": _panel_known(ip)}
+            "ok_ips": [{"ip": ip, "count": c,
+                        "known": _panel_known(ip) or locs.get(ip) in known_locs}
                        for ip, c in ips.most_common()],
             "failed": failed}
 
