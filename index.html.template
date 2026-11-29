@@ -1235,7 +1235,7 @@
     function medalSvg(i) {
       return '<img class="medal-img" src="medal-' + ['gold', 'silver', 'bronze'][i] + '.png" alt="">';
     }
-  if (!rows.length) {
+  if (!rows.length && ((j.grades || {}).web || {}).zero) {
       html += '<div class="xrefs">' +
         '<p class="xh">IMAGE SOURCE</p>' +
         '<p>1. Microsoft. (2002). <em>Internet Explorer 6 SP1</em> — the broken-image glyph (RT_BITMAP 2031, 14 \u00d7 16 px) in mshtml.dll 6.00.2800.1106, extracted from the offline installer (IEW2K_2.CAB) and used unmodified. Internet Archive. https://archive.org/details/microsoft-internet-explorer-6-sp1-iso</p>' +
