@@ -1334,8 +1334,11 @@
     var WHO_TAG_R = 'M 34.6 3.2 L 48.4 3.2 A 3.2 3.2 0 0 1 51.6 6.4 L 51.6 17.2 A 3.2 3.2 0 0 1 48.4 20.4 L 35.9 20.4 L 33.9 17.8 L 37.4 14.3 L 33.9 10.8 L 36.9 7.3 Z';
     var WHO_CRACK_L = 'M 31.5 2.4 L 34.4 6.8 L 31.2 10.2 L 34.2 13.8 L 31.4 17.2 L 32.8 19.6';
     var WHO_CRACK_R = 'M 34.6 3.2 L 36.9 7.3 L 33.9 10.8 L 37.4 14.3 L 33.9 17.8 L 35.9 20.4';
+    // Demo codes reuse the palette: ADM is the owner, DEV/OPS are assistants,
+    // SRV is a system account (like the backup pull).
     var WHO_CLS = { '__TAG_A__': ' c-__TAG_A__', '__TAG_B__': ' c-__TAG_B__', '__TAG_C__': ' c-__TAG_C__',
-      '__TAG_D__': ' c-__TAG_D__', '__TAG_E__': ' c-__TAG_E__' };
+      '__TAG_D__': ' c-__TAG_D__', '__TAG_E__': ' c-__TAG_E__',
+      'ADM': ' c-__TAG_A__', 'DEV': ' c-__TAG_B__', 'OPS': ' c-__TAG_C__', 'SRV': ' c-__TAG_D__' };
     function whoChip(w) {
       if (!w) return '';
       if (w === '⚠') {
