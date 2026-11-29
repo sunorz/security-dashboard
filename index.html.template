@@ -46,7 +46,7 @@
     --tag-__TAG_C__-bg: #eb002f; --tag-__TAG_C__-ink: #ffffff;
     --tag-__TAG_D__-bg: #00c7be; --tag-__TAG_D__-ink: #000000;
     --tag-__TAG_E__-bg: #34c759; --tag-__TAG_E__-ink: #000000;
-    --tag-__TAG_F__-bg: #eb1000; --tag-__TAG_F__-ink: #ffffff;
+    --tag-__TAG_F__-bg: #8e8e93; --tag-__TAG_F__-ink: #ffffff;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --radius-card: 14px;
     --radius-sm: 8px;
@@ -91,7 +91,7 @@
       --tag-__TAG_C__-bg: #70434c; --tag-__TAG_C__-ink: #ffffff;
       --tag-__TAG_D__-bg: #43706b; --tag-__TAG_D__-ink: #ffffff;
       --tag-__TAG_E__-bg: #43704e; --tag-__TAG_E__-ink: #ffffff;
-      --tag-__TAG_F__-bg: #704643; --tag-__TAG_F__-ink: #ffffff;
+      --tag-__TAG_F__-bg: #636366; --tag-__TAG_F__-ink: #ffffff;
     }
   }
   * { box-sizing: border-box; }
@@ -541,7 +541,6 @@
     letter-spacing: 0.08em;
     fill: var(--tag-ink);
   }
-  .who.c-__TAG_F__ text { font-size: 8.5px; letter-spacing: 0; }
   .who .tagcrack { fill: none; stroke: var(--tag-ink); stroke-opacity: 0.5; stroke-width: 0.8; }
   .acard-v .who { margin-left: 0; }
   td .who:first-child, .hdet summary .who:first-child { margin-left: 0; }
@@ -1328,13 +1327,12 @@
       return isNaN(t) || (Date.now() - t > 26 * 3600 * 1000);
     }
     var WHO_TAG_D = 'M 9.7 8.9 L 14.5 3.5 A 3.2 3.2 0 0 1 16.9 2.4 L 47.4 2.4 A 3.2 3.2 0 0 1 50.6 5.6 L 50.6 16.4 A 3.2 3.2 0 0 1 47.4 19.6 L 16.9 19.6 A 3.2 3.2 0 0 1 14.5 18.5 L 9.7 13.1 A 3.2 3.2 0 0 1 9.7 8.9 Z';
-    // Unattributable tag: the same luggage tag snapped across the middle —
-    // left half keeps the tip and punched hole, right half drops 0.8px and
-    // carries the __TAG_F__ code; the two jagged edges face each other over a gap.
+    // Unattributable tag: only the left half of the luggage tag remains —
+    // tip and punched hole, torn off at the jagged crack; no text, no right
+    // half. Gray, not a color, because it stands for "unknown". The SVG keeps
+    // the normal 53px width so the empty right side holds its place.
     var WHO_TAG_L = 'M 9.7 8.9 L 14.5 3.5 A 3.2 3.2 0 0 1 16.9 2.4 L 31.5 2.4 L 34.4 6.8 L 31.2 10.2 L 34.2 13.8 L 31.4 17.2 L 32.8 19.6 L 16.9 19.6 A 3.2 3.2 0 0 1 14.5 18.5 L 9.7 13.1 A 3.2 3.2 0 0 1 9.7 8.9 Z';
-    var WHO_TAG_R = 'M 34.6 3.2 L 48.4 3.2 A 3.2 3.2 0 0 1 51.6 6.4 L 51.6 17.2 A 3.2 3.2 0 0 1 48.4 20.4 L 35.9 20.4 L 33.9 17.8 L 37.4 14.3 L 33.9 10.8 L 36.9 7.3 Z';
     var WHO_CRACK_L = 'M 31.5 2.4 L 34.4 6.8 L 31.2 10.2 L 34.2 13.8 L 31.4 17.2 L 32.8 19.6';
-    var WHO_CRACK_R = 'M 34.6 3.2 L 36.9 7.3 L 33.9 10.8 L 37.4 14.3 L 33.9 17.8 L 35.9 20.4';
     // Demo codes reuse the palette: ADM is the owner, DEV/OPS are assistants,
     // SRV is a system account (like the backup pull).
     var WHO_CLS = { '__TAG_A__': ' c-__TAG_A__', '__TAG_B__': ' c-__TAG_B__', '__TAG_C__': ' c-__TAG_C__',
@@ -1346,11 +1344,7 @@
         return '<span class="who c-__TAG_F__">' +
           '<svg width="53" height="22" viewBox="0 0 53 22" aria-hidden="true">' +
           '<path class="tagbody" mask="url(#who-hole)" d="' + WHO_TAG_L + '"/>' +
-          '<path class="tagbody" d="' + WHO_TAG_R + '"/>' +
           '<path class="tagcrack" d="' + WHO_CRACK_L + '"/>' +
-          '<path class="tagcrack" d="' + WHO_CRACK_R + '"/>' +
-          '<text x="42.8" y="11.8" text-anchor="middle" ' +
-          'dominant-baseline="central">__TAG_F__</text>' +
           '</svg></span>';
       }
       var cls = WHO_CLS[w] || '';
@@ -1932,16 +1926,16 @@
     }
     var hl = pick(LV);
     var dCause = hl === 'D' ? ri(1, 3) : 0;
+    var hAK = null, akAdd = false, akC = null, akT = null;
+    if (dCause === 2 || dCause === 3) { akAdd = ri(0, 1) === 1; akC = akAdd ? (ri(0, 3) ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])) : (ri(0, 2) === 0 ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])); akT = randTime(); hAK = akAdd ? { added: [{ who: akC, count: 1 }], removed: [], changed_at: fmd(akT) } : { added: [], removed: [{ who: akC, count: 1 }], changed_at: fmd(akT) }; if (akAdd && dCause === 2) dCause = 3; }
     var hAnom = (dCause === 1 || dCause === 3) ? 1 : 0;
-    var hAK = null;
-    if (dCause === 2 || dCause === 3) { var akAdd = ri(0, 1) === 1; var akC = akAdd ? (ri(0, 3) ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])) : (ri(0, 2) === 0 ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])); hAK = akAdd ? { added: [{ who: akC, count: 1 }], removed: [] } : { added: [], removed: [{ who: akC, count: 1 }] }; }
     var dWhat = dCause === 2 ? 'Linux 本时段授权密钥名单有变动，其余登录正常。' : dCause === 3 ? 'Linux 本时段出现 1 次异常登录，授权密钥名单也有变动。' : 'Linux 本时段出现 1 次异常登录，其余登录正常。';
     var dAct = dCause === 2 ? '立即核对密钥名单的变动是谁做的。' : dCause === 3 ? '立即核查异常登录，并核对密钥名单的变动。' : '立即核查异常登录用到的密钥与来源。';
     function hev(ip, loc, who, bulk, count, t1, t2) { return { ip: ip, user: 'root', loc: loc, method: 'key', ok: true, known: true, key_known: true, anomaly: false, who: who, note: null, bulk: bulk, count: count, first: fmd(t1), last: fmd(t2) }; }
     var evs = [];
     var CODES = ['SRV', 'OPS', 'ADM', 'DEV'];
     var ni = ri(4, 6), ii2, net, t1, t2;
-    for (ii2 = 0; ii2 < ni; ii2++) { net = privNet(); t1 = randTime(); t2 = new Date(t1.getTime() + ri(600, 10800) * 1000); if (t2 > now) t2 = now; evs.push(hev(ipOf(net, ri(2, 254)), pick(LOCS), pick(CODES), null, ri(1, 9), t1, t2)); }
+    for (ii2 = 0; ii2 < ni; ii2++) { net = privNet(); t1 = randTime(); t2 = new Date(t1.getTime() + ri(600, 10800) * 1000); if (t2 > now) t2 = now; var who2 = pick(CODES); if (!akAdd && akC && who2 === akC && t1 >= akT) who2 = pick(CODES.filter(function (c) { return c !== akC; })); evs.push(hev(ipOf(net, ri(2, 254)), pick(LOCS), who2, null, ri(1, 9), t1, t2)); }
     var SPECS = [];
     SPECS.forEach(function (sp) {
       var net2 = privNet(), loc = pick(LOCS), label = ipOf(net2, sp.b) + '/' + sp.s, nm = ri(2, 3), m, t1, t2, usedL = {}, last;
@@ -1951,7 +1945,7 @@
     var fparts = nfailT === 0 ? [] : distribute(nfailT, ri(1, 3), 1);
     var nfail = fparts.reduce(function (a, b) { return a + b; }, 0);
     var ftop = fparts.map(function (c) { return { ip: pubIp(), count: c, loc: pick(LOCS), known: false }; });
-    if (hAnom) { var at1 = randTime(), at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; evs.push({ ip: pubIp(), user: 'hacker', loc: pick(LOCS), method: 'key', ok: true, known: false, key_known: false, anomaly: true, who: '⚠', note: null, bulk: null, count: 1, first: fmd(at1), last: fmd(at2) }); }
+    if (hAnom) { var aWho = akAdd ? akC : (akC === '⚠' ? null : '⚠'); var at1 = randTime(), at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; if (akAdd && akT && at1 <= akT) { at1 = new Date(Math.min(now.getTime(), akT.getTime() + ri(60, 3600) * 1000)); at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; } evs.push({ ip: pubIp(), user: 'hacker', loc: pick(LOCS), method: 'key', ok: true, known: false, key_known: false, anomaly: true, who: aWho, note: null, bulk: null, count: 1, first: fmd(at1), last: fmd(at2) }); }
     var hwhat = hl === 'A' ? 'Linux 本时段风平浪静，登录全部正常。' : hl === 'B' ? 'Linux 本时段有 ' + nfail + ' 次失败登录，均未成功。' : hl === 'C' ? 'Linux 本时段失败登录 ' + nfail + ' 次，数量偏多。' : dWhat;
     var haction = hl === 'A' ? '无需任何操作。' : hl === 'B' ? '无需操作，扫一眼即可。' : hl === 'C' ? '检查失败登录的来源地址，确认都是误报。' : dAct;
     var host = { window: [fdtm(start), fdtm(now)], ssh_failed: nfail, ssh_anomaly: hAnom, authkeys_alert: hAK, ssh_failed_top: ftop, ssh_ok: evs.map(function (e) { return { ip: e.ip, count: e.count, known: e.known, loc: e.loc, bulk: e.bulk, who: e.who, key_known: e.key_known, anomaly: e.anomaly, note: null }; }), ssh_events: evs, panel: { ok: 0, ok_ips: [], failed: 0 }, fail2ban: { banned_now: 0, banned_window: 0 }, waf_blocked: 0, generated_at: fdt(now), anomaly_done: false };
