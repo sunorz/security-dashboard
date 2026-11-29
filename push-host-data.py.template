@@ -353,8 +353,8 @@ def _authkeys_change(auth_fps, letters=None):
         prev = None
     # 旧状态里存的是单字母标记，统一翻译成三字母代码再用（仅显示
     # 标签受影响；增删判定只比对指纹集合，不受改名影响）。
-    _LEGACY_WHO = {"S": "OWN", "Y": "AGA", "P": "AGB",
-                   "B": "BAK", "L": "LAN"}
+    _LEGACY_WHO = {"S": "__TAG_OWNER__", "Y": "__TAG_AGENT_A__", "P": "__TAG_AGENT_B__",
+                   "B": "__TAG_BACKUP__", "L": "__TAG_LAN__"}
     if prev_letters:
         prev_letters = {
             _u: {_f: _LEGACY_WHO.get(_l, _l)
@@ -558,7 +558,7 @@ def _key_src_class(ip):
 def _resolve_key_letters(key_info, events):
     """把每把授权钥匙归到一个三字母代码：{(user, fp): code}。
 
-    AGA=助手 A、OWN=所有者、BAK=备份拉取、AGB=助手 B、LAN=局域网电脑；有授权但
+    __TAG_AGENT_A__=助手 A、__TAG_OWNER__=所有者、__TAG_BACKUP__=备份拉取、__TAG_AGENT_B__=助手 B、__TAG_LAN__=局域网电脑；有授权但
     归不到任何通道的标 ⚠。依据是钥匙注释与本时段的实际使用来源
     （通道），与登录次数无关；已知/异常判定不走这里，仍只认指纹。"""
     classes = {}
@@ -571,19 +571,19 @@ def _resolve_key_letters(key_info, events):
             c = (comment or "").lower()
             seen = classes.get((user, fp), set())
             if user == "__PUSH_USER__" or "pull" in c or "backup" in c:
-                letter = "BAK"
+                letter = "__TAG_BACKUP__"
             elif "agent_b" in c:
-                letter = "AGB"
+                letter = "__TAG_AGENT_B__"
             elif "__OWNER_NAME__".lower() in c:
-                letter = "OWN"
+                letter = "__TAG_OWNER__"
             elif "agent_a" in c:
-                letter = "AGA"
+                letter = "__TAG_AGENT_A__"
             elif "agent_a" in seen:
-                letter = "AGA"
+                letter = "__TAG_AGENT_A__"
             elif "agent_b" in seen:
-                letter = "AGB"
+                letter = "__TAG_AGENT_B__"
             elif "lan" in seen:
-                letter = "LAN"
+                letter = "__TAG_LAN__"
             else:
                 letter = "⚠"
             letters[(user, fp)] = letter

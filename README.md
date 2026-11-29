@@ -87,6 +87,12 @@ Use this table when filling in the templates. Placeholders are grouped by the fi
 | `__IMAP_HOST__` | IMAP server host | Optional | Your mail provider's IMAP host; the generator uses it to save the sent report to the Sent folder. Leave it if you don't need that |
 | `__IMAP_SENT_FOLDER__` | Sent folder name | Optional | IMAP name of your Sent folder (e.g. `Sent`; a non-ASCII name needs its UTF-7 encoding). Leave it if you don't need that |
 | `__OWNER_NAME__` | Owner name | Required | Your name; used in the dashboard footer © line, and the generator uses it to recognise your own SSH keys (a key whose comment contains this word maps to the owner). |
+| `__TAG_OWNER__` | Owner luggage-tag code | Required | 2–3 uppercase letters on the owner's tag (e.g. `OWN`). |
+| `__TAG_AGENT_A__` | Agent A luggage-tag code | Required | 2–3 uppercase letters on Agent A's tag (e.g. `AGA`). |
+| `__TAG_AGENT_B__` | Agent B luggage-tag code | Required | 2–3 uppercase letters on Agent B's tag (e.g. `AGB`). |
+| `__TAG_BACKUP__` | Backup luggage-tag code | Required | 2–3 uppercase letters on the backup user's tag (e.g. `BAK`). |
+| `__TAG_LAN__` | LAN luggage-tag code | Required | 2–3 uppercase letters on the LAN tag (e.g. `LAN`). |
+| `__TAG_UNKNOWN__` | Unknown luggage-tag code | Required | 2–3 uppercase letters on the unattributable-login tag (e.g. `FFF`). |
 | `__HOST_PUBLIC_IP__` | Host's own public IP | Required | The host's own public IP (a single address); the panel/SSH sometimes log a login from the host itself via its public IP, that is not a stranger |
 | `__EGRESS_NET_1__` | Assistant egress network 1 | Optional | Network (CIDR) the assistant tools connect from; if there are several, fill them in order, `__EGRESS_NET_2__` the same way. Leave both if no assistant tools connect to this host |
 | `__EGRESS_NET_2__` | Assistant egress network 2 | Optional | Same as above |
@@ -177,6 +183,7 @@ The sites and host names in the template are examples. Change them to your own w
 - `SITE_DOTS` (site colour map): replace `example.com`, `shop.example.com`, `api.example.com`, `blog.example.com`, `docs.example.com`, `support.example.com` with the domains of the sites you monitor; keep the colours or change them.
 - `SITE_LABELS` (site short-name map): replace `api.example.com` and `docs.example.com` with your own sites' domains and short names.
 - Host names: the template shows the hosts as `Host 1` and `Host 2` (`var name` in `hostSection`). Change them to your real host names; do not put anything but the name there (no IPs).
+- Luggage tags: each login source gets a coloured luggage tag with a short code (`__TAG_OWNER__`, `__TAG_AGENT_A__`, `__TAG_AGENT_B__`, `__TAG_BACKUP__`, `__TAG_LAN__`, `__TAG_UNKNOWN__`). The palette is Apple plastic (iOS candy): light mode yellow `#ffcc00`, blue `#0071eb`, pink `#eb002f`, mint `#00c7be`, green `#34c759`, red `#eb1000`; dark mode the same hues at low saturation. Change the codes in the placeholder table; change the colours in the `--tag-*-bg` variables if you want a different palette.
 - Demo data needs no change: the demo (`__SAMPLE__`) uses `example.com` sample data and random private IPs, and contains no real addresses.
 
 ### Monitoring multiple sites

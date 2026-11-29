@@ -41,12 +41,12 @@
     --gc-t: rgba(207, 31, 20, 0.12); --gd-t: rgba(25, 25, 25, 0.08);
     --ga-ink: #1e7a3c; --gb-ink: #93700a; --gc-ink: #b01a10; --gd-ink: #26221d;
     --seg-bg: rgba(255, 255, 255, 0.65);
-    --tag-own-bg: #ffcc00; --tag-own-ink: #000000;
-    --tag-aga-bg: #0071eb; --tag-aga-ink: #ffffff;
-    --tag-agb-bg: #eb002f; --tag-agb-ink: #ffffff;
-    --tag-bak-bg: #00c7be; --tag-bak-ink: #000000;
-    --tag-lan-bg: #34c759; --tag-lan-ink: #000000;
-    --tag-fff-bg: #eb1000; --tag-fff-ink: #ffffff;
+    --tag-__TAG_OWNER__-bg: #ffcc00; --tag-__TAG_OWNER__-ink: #000000;
+    --tag-__TAG_AGENT_A__-bg: #0071eb; --tag-__TAG_AGENT_A__-ink: #ffffff;
+    --tag-__TAG_AGENT_B__-bg: #eb002f; --tag-__TAG_AGENT_B__-ink: #ffffff;
+    --tag-__TAG_BACKUP__-bg: #00c7be; --tag-__TAG_BACKUP__-ink: #000000;
+    --tag-__TAG_LAN__-bg: #34c759; --tag-__TAG_LAN__-ink: #000000;
+    --tag-__TAG_UNKNOWN__-bg: #eb1000; --tag-__TAG_UNKNOWN__-ink: #ffffff;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --radius-card: 14px;
     --radius-sm: 8px;
@@ -86,12 +86,12 @@
       --gc-t: rgba(217, 43, 31, 0.20); --gd-t: rgba(201, 194, 180, 0.08);
       --ga-ink: #34a853; --gb-ink: #f2c018; --gc-ink: #e8705f; --gd-ink: #c9c2b4;
       --seg-bg: rgba(255, 255, 255, 0.07);
-      --tag-own-bg: #706743; --tag-own-ink: #ffffff;
-      --tag-aga-bg: #435970; --tag-aga-ink: #ffffff;
-      --tag-agb-bg: #70434c; --tag-agb-ink: #ffffff;
-      --tag-bak-bg: #43706b; --tag-bak-ink: #ffffff;
-      --tag-lan-bg: #43704e; --tag-lan-ink: #ffffff;
-      --tag-fff-bg: #704643; --tag-fff-ink: #ffffff;
+      --tag-__TAG_OWNER__-bg: #706743; --tag-__TAG_OWNER__-ink: #ffffff;
+      --tag-__TAG_AGENT_A__-bg: #435970; --tag-__TAG_AGENT_A__-ink: #ffffff;
+      --tag-__TAG_AGENT_B__-bg: #70434c; --tag-__TAG_AGENT_B__-ink: #ffffff;
+      --tag-__TAG_BACKUP__-bg: #43706b; --tag-__TAG_BACKUP__-ink: #ffffff;
+      --tag-__TAG_LAN__-bg: #43704e; --tag-__TAG_LAN__-ink: #ffffff;
+      --tag-__TAG_UNKNOWN__-bg: #704643; --tag-__TAG_UNKNOWN__-ink: #ffffff;
     }
   }
   * { box-sizing: border-box; }
@@ -526,11 +526,11 @@
     --tag-ink: var(--text);
     color: var(--tag-ink);
   }
-  .who.c-own { --tag-bg: var(--tag-own-bg); --tag-ink: var(--tag-own-ink); }
-  .who.c-aga { --tag-bg: var(--tag-aga-bg); --tag-ink: var(--tag-aga-ink); }
-  .who.c-agb { --tag-bg: var(--tag-agb-bg); --tag-ink: var(--tag-agb-ink); }
-  .who.c-bak { --tag-bg: var(--tag-bak-bg); --tag-ink: var(--tag-bak-ink); }
-  .who.c-lan { --tag-bg: var(--tag-lan-bg); --tag-ink: var(--tag-lan-ink); }
+  .who.c-__TAG_OWNER__ { --tag-bg: var(--tag-__TAG_OWNER__-bg); --tag-ink: var(--tag-__TAG_OWNER__-ink); }
+  .who.c-__TAG_AGENT_A__ { --tag-bg: var(--tag-__TAG_AGENT_A__-bg); --tag-ink: var(--tag-__TAG_AGENT_A__-ink); }
+  .who.c-__TAG_AGENT_B__ { --tag-bg: var(--tag-__TAG_AGENT_B__-bg); --tag-ink: var(--tag-__TAG_AGENT_B__-ink); }
+  .who.c-__TAG_BACKUP__ { --tag-bg: var(--tag-__TAG_BACKUP__-bg); --tag-ink: var(--tag-__TAG_BACKUP__-ink); }
+  .who.c-__TAG_LAN__ { --tag-bg: var(--tag-__TAG_LAN__-bg); --tag-ink: var(--tag-__TAG_LAN__-ink); }
   .who svg { display: block; }
   .mcell .who:first-child { margin-left: 0; }
   .who .tagbody { fill: var(--tag-bg); }
@@ -544,7 +544,7 @@
   .who .tagcrack { fill: none; stroke: var(--tag-ink); stroke-opacity: 0.5; stroke-width: 0.8; }
   .acard-v .who { margin-left: 0; }
   td .who:first-child, .hdet summary .who:first-child { margin-left: 0; }
-  .who.c-fff { --tag-bg: var(--tag-fff-bg); --tag-ink: var(--tag-fff-ink); }
+  .who.c-__TAG_UNKNOWN__ { --tag-bg: var(--tag-__TAG_UNKNOWN__-bg); --tag-ink: var(--tag-__TAG_UNKNOWN__-ink); }
   @media (max-width: 720px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
   }
@@ -1334,19 +1334,19 @@
     var WHO_TAG_R = 'M 34.6 3.2 L 48.4 3.2 A 3.2 3.2 0 0 1 51.6 6.4 L 51.6 17.2 A 3.2 3.2 0 0 1 48.4 20.4 L 35.9 20.4 L 33.9 17.8 L 37.4 14.3 L 33.9 10.8 L 36.9 7.3 Z';
     var WHO_CRACK_L = 'M 31.5 2.4 L 34.4 6.8 L 31.2 10.2 L 34.2 13.8 L 31.4 17.2 L 32.8 19.6';
     var WHO_CRACK_R = 'M 34.6 3.2 L 36.9 7.3 L 33.9 10.8 L 37.4 14.3 L 33.9 17.8 L 35.9 20.4';
-    var WHO_CLS = { 'OWN': ' c-own', 'AGA': ' c-aga', 'AGB': ' c-agb',
-      'BAK': ' c-bak', 'LAN': ' c-lan' };
+    var WHO_CLS = { '__TAG_OWNER__': ' c-__TAG_OWNER__', '__TAG_AGENT_A__': ' c-__TAG_AGENT_A__', '__TAG_AGENT_B__': ' c-__TAG_AGENT_B__',
+      '__TAG_BACKUP__': ' c-__TAG_BACKUP__', '__TAG_LAN__': ' c-__TAG_LAN__' };
     function whoChip(w) {
       if (!w) return '';
       if (w === '⚠') {
-        return '<span class="who c-fff">' +
+        return '<span class="who c-__TAG_UNKNOWN__">' +
           '<svg width="53" height="22" viewBox="0 0 53 22" aria-hidden="true">' +
           '<path class="tagbody" mask="url(#who-hole)" d="' + WHO_TAG_L + '"/>' +
           '<path class="tagbody" d="' + WHO_TAG_R + '"/>' +
           '<path class="tagcrack" d="' + WHO_CRACK_L + '"/>' +
           '<path class="tagcrack" d="' + WHO_CRACK_R + '"/>' +
           '<text x="42.8" y="11.8" text-anchor="middle" ' +
-          'dominant-baseline="central">FFF</text>' +
+          'dominant-baseline="central">__TAG_UNKNOWN__</text>' +
           '</svg></span>';
       }
       var cls = WHO_CLS[w] || '';
