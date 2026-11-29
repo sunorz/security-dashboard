@@ -1933,7 +1933,7 @@
     var dCause = hl === 'D' ? ri(1, 3) : 0;
     var hAnom = (dCause === 1 || dCause === 3) ? 1 : 0;
     var hAK = null;
-    if (dCause === 2 || dCause === 3) { var akC = pick(['SRV', 'OPS', 'ADM', 'DEV']); hAK = ri(0, 1) ? { added: [{ who: akC, count: 1 }], removed: [] } : { added: [], removed: [{ who: akC, count: 1 }] }; }
+    if (dCause === 2 || dCause === 3) { var akC = ri(0, 2) === 0 ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV']); hAK = ri(0, 1) ? { added: [{ who: akC, count: 1 }], removed: [] } : { added: [], removed: [{ who: akC, count: 1 }] }; }
     var dWhat = dCause === 2 ? 'Linux 本时段授权密钥名单有变动，其余登录正常。' : dCause === 3 ? 'Linux 本时段出现 1 次异常登录，授权密钥名单也有变动。' : 'Linux 本时段出现 1 次异常登录，其余登录正常。';
     var dAct = dCause === 2 ? '立即核对密钥名单的变动是谁做的。' : dCause === 3 ? '立即核查异常登录，并核对密钥名单的变动。' : '立即核查异常登录用到的密钥与来源。';
     function hev(ip, loc, who, bulk, count, t1, t2) { return { ip: ip, user: 'root', loc: loc, method: 'key', ok: true, known: true, key_known: true, anomaly: false, who: who, note: null, bulk: bulk, count: count, first: fmd(t1), last: fmd(t2) }; }
@@ -1950,7 +1950,7 @@
     var fparts = nfailT === 0 ? [] : distribute(nfailT, ri(1, 3), 1);
     var nfail = fparts.reduce(function (a, b) { return a + b; }, 0);
     var ftop = fparts.map(function (c) { return { ip: pubIp(), count: c, loc: pick(LOCS), known: false }; });
-    if (hAnom) { var at1 = randTime(), at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; evs.push({ ip: pubIp(), user: 'hacker', loc: pick(LOCS), method: 'key', ok: true, known: false, key_known: false, anomaly: true, who: null, note: null, bulk: null, count: 1, first: fmd(at1), last: fmd(at2) }); }
+    if (hAnom) { var at1 = randTime(), at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; evs.push({ ip: pubIp(), user: 'hacker', loc: pick(LOCS), method: 'key', ok: true, known: false, key_known: false, anomaly: true, who: '⚠', note: null, bulk: null, count: 1, first: fmd(at1), last: fmd(at2) }); }
     var hwhat = hl === 'A' ? 'Linux 本时段风平浪静，登录全部正常。' : hl === 'B' ? 'Linux 本时段有 ' + nfail + ' 次失败登录，均未成功。' : hl === 'C' ? 'Linux 本时段失败登录 ' + nfail + ' 次，数量偏多。' : dWhat;
     var haction = hl === 'A' ? '无需任何操作。' : hl === 'B' ? '无需操作，扫一眼即可。' : hl === 'C' ? '检查失败登录的来源地址，确认都是误报。' : dAct;
     var host = { window: [fdtm(start), fdtm(now)], ssh_failed: nfail, ssh_anomaly: hAnom, authkeys_alert: hAK, ssh_failed_top: ftop, ssh_ok: evs.map(function (e) { return { ip: e.ip, count: e.count, known: e.known, loc: e.loc, bulk: e.bulk, who: e.who, key_known: e.key_known, anomaly: e.anomaly, note: null }; }), ssh_events: evs, panel: { ok: 0, ok_ips: [], failed: 0 }, fail2ban: { banned_now: 0, banned_window: 0 }, waf_blocked: 0, generated_at: fdt(now), anomaly_done: false };
