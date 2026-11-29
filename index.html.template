@@ -811,7 +811,7 @@
   <main class="wrap">
     <header class="phead"><span class="pdisc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 7.6-7 9.3-4.1-1.7-7-4.9-7-9.3V5.8L12 3z"/></svg></span><div class="ptxt"><h1>安全日志</h1><p class="sub" id="win"></p></div></header>
     <section id="sec"></section>
-    <footer class="page-footer">© 2026 __S__</footer>
+    <footer class="page-footer">© 2026 __OWNER__</footer>
   </main>
 
 <script>
@@ -1329,7 +1329,7 @@
     var WHO_TAG_D = 'M 9.7 8.9 L 14.5 3.5 A 3.2 3.2 0 0 1 16.9 2.4 L 47.4 2.4 A 3.2 3.2 0 0 1 50.6 5.6 L 50.6 16.4 A 3.2 3.2 0 0 1 47.4 19.6 L 16.9 19.6 A 3.2 3.2 0 0 1 14.5 18.5 L 9.7 13.1 A 3.2 3.2 0 0 1 9.7 8.9 Z';
     // Unattributable tag: the same luggage tag snapped across the middle —
     // left half keeps the tip and punched hole, right half drops 0.8px and
-    // carries the FFF code; the two jagged edges face each other over a gap.
+    // carries the __TAG_F__ code; the two jagged edges face each other over a gap.
     var WHO_TAG_L = 'M 9.7 8.9 L 14.5 3.5 A 3.2 3.2 0 0 1 16.9 2.4 L 31.5 2.4 L 34.4 6.8 L 31.2 10.2 L 34.2 13.8 L 31.4 17.2 L 32.8 19.6 L 16.9 19.6 A 3.2 3.2 0 0 1 14.5 18.5 L 9.7 13.1 A 3.2 3.2 0 0 1 9.7 8.9 Z';
     var WHO_TAG_R = 'M 34.6 3.2 L 48.4 3.2 A 3.2 3.2 0 0 1 51.6 6.4 L 51.6 17.2 A 3.2 3.2 0 0 1 48.4 20.4 L 35.9 20.4 L 33.9 17.8 L 37.4 14.3 L 33.9 10.8 L 36.9 7.3 Z';
     var WHO_CRACK_L = 'M 31.5 2.4 L 34.4 6.8 L 31.2 10.2 L 34.2 13.8 L 31.4 17.2 L 32.8 19.6';

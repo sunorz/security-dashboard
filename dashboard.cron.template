@@ -1,4 +1,4 @@
-# 安全看板定时任务模板（占位符说明见 deploy-guide.md）
+# 安全看板定时任务模板（占位符说明见 README.md）
 # 装法（二选一）：
 #   A. root 的 crontab：crontab -e，把下面两行粘进去（推荐）；
 #   B. /etc/cron.d/：cp dashboard.cron /etc/cron.d/dashboard，
@@ -6,7 +6,7 @@
 # 下面按 crontab（A）写法；用 B 时在每行命令前加 "root "。
 
 # 每 30 分钟只刷新看板数据（不换 key、不发邮件）
-*/30 * * * * __AG__ >> __AJ__ 2>&1
+*/30 * * * * __REFRESHPATH__ >> __REFRESHLOG__ 2>&1
 
 # 每天 07:00 全量：换 key、重新生成数据、发日报邮件
-0 7 * * * cd __AH__ && python3 dashboard-init.py >> __AK__ 2>&1
+0 7 * * * cd __LOCALDIR__ && python3 dashboard-init.py >> __DAILYLOG__ 2>&1
