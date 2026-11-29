@@ -82,6 +82,7 @@ _HOST_PRIVATE_NETS = [ipaddress.ip_network("10.0.0.0/8"),
                       ipaddress.ip_network("192.168.0.0/16")]
 # 已知批量来源网段：组网 __MESH1__ 算 Agent 直连（所有者 2026-11-24 定：
 # 那是助手直连 host 2 的记录）。看板折叠逻辑与 host 1 共用。
+# host 2 只走组网，出口网段不进批量来源（出口 IP 到不了 host 2 的 SSH）。
 _HOST_BULK_NETS = [_net("__MESH1__")]
 _HOST_SCP_OPTS = ["-i", "__PUSHKEY__", "-P", "__SSHPORT__",
                   "-o", "BatchMode=yes"]
