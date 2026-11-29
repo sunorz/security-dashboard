@@ -86,12 +86,12 @@
       --gc-t: rgba(217, 43, 31, 0.20); --gd-t: rgba(201, 194, 180, 0.08);
       --ga-ink: #34a853; --gb-ink: #f2c018; --gc-ink: #e8705f; --gd-ink: #c9c2b4;
       --seg-bg: rgba(255, 255, 255, 0.07);
-      --tag-own-bg: #6f6a09; --tag-own-ink: #ffffff;
-      --tag-aga-bg: #0b148e; --tag-aga-ink: #ffffff;
-      --tag-agb-bg: #810b8e; --tag-agb-ink: #ffffff;
-      --tag-bak-bg: #0a7275; --tag-bak-ink: #ffffff;
-      --tag-lan-bg: #0a7718; --tag-lan-ink: #ffffff;
-      --tag-fff-bg: #8e140b; --tag-fff-ink: #ffffff;
+      --tag-own-bg: #706d43; --tag-own-ink: #ffffff;
+      --tag-aga-bg: #434670; --tag-aga-ink: #ffffff;
+      --tag-agb-bg: #6c4370; --tag-agb-ink: #ffffff;
+      --tag-bak-bg: #436e70; --tag-bak-ink: #ffffff;
+      --tag-lan-bg: #437049; --tag-lan-ink: #ffffff;
+      --tag-fff-bg: #704643; --tag-fff-ink: #ffffff;
     }
   }
   * { box-sizing: border-box; }
