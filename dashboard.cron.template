@@ -6,7 +6,7 @@
 # 下面按 crontab（A）写法；用 B 时在每行命令前加 "root "。
 
 # 每 30 分钟只刷新看板数据（不换 key、不发邮件）
-*/30 * * * * __REFRESH_SCRIPT__ >> __BAN_WATCH_LOG__ 2>&1
+*/30 * * * * __AG__ >> __AJ__ 2>&1
 
 # 每天 07:00 全量：换 key、重新生成数据、发日报邮件
-0 7 * * * cd __SCRIPT_DIR__ && python3 dashboard-init.py >> __DAILY_LOG__ 2>&1
+0 7 * * * cd __AH__ && python3 dashboard-init.py >> __AK__ 2>&1

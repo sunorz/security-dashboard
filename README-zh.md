@@ -27,9 +27,9 @@ security-dashboard/
 ├── refresh-security-data.py.template  # 30 分钟刷新脚本模板 → refresh-security-data.py
 ├── dashboard.cron.template            # 两个定时任务模板 → 装进 cron
 ├── nginx-dashboard.conf.template      # nginx 配置模板：封禁名单 include + 看板站点 server 段
-├── index.html.template                # 看板页面模板 → __DASHBOARD_DIR__ 里的 index.html
-├── .dashboard-rules.json.template     # 规则文件模板 → __RULES_PATH__ 的 .dashboard-rules.json
-└── assets/                            # 看板图片（6 张：金鱼、空缸红叉、奖牌）→ __DASHBOARD_DIR__
+├── index.html.template                # 看板页面模板 → __A__ 里的 index.html
+├── .dashboard-rules.json.template     # 规则文件模板 → __C__ 的 .dashboard-rules.json
+└── assets/                            # 看板图片（6 张：金鱼、空缸红叉、奖牌）→ __A__
     ├── fish-sprite.webp
     ├── fish-zero.webp
     ├── ie-redx.png
@@ -68,40 +68,40 @@ fail2ban 日志（可选）───────────────┘     
 
 | 占位符 | 是什么 | 必填？ | 新主机填什么 |
 |---|---|---|---|
-| `__DASHBOARD_DIR__` | 看板目录（放 `index.html` 和 `s-<key>.json` 的地方） | 必填 | 如 `/www/wwwroot/example.com/dashboard` |
-| `__LOG_DIR__` | nginx 访问日志目录 | 必填 | 新主机放站点日志的目录；每个站点一个 `<site>.log`，不要 `.error.log` |
-| `__RULES_PATH__` | 判定规则文件 | 必填 | 规则文件的实际路径（建议放 root 家目录或同级位置） |
-| `__BLOCKLIST_CONF__` | nginx 封禁名单（生成器这边看到的） | 必填 | blocklist.conf 的路径；必须和下面 nginx 配置里的 `__BLOCKLIST_PATH__` 是同一个文件 |
-| `__HOST2_JSON_PATH__` | 另一台主机的推送数据 | 可选 | 还监控第二台主机时才填：推送文件在本机的路径，如 `/home/<接收账号>/host-host2.json`。只监控本机时删掉生成器里读它的调用（见第 9 节） |
-| `__PUSH_USER__` | host 1 上接收账号的用户名 | 可选 | host 2 推送数据时用的 SSH 用户（接收账号）。只在多主机推送时需要；只监控一台主机时留着 |
-| `__HOSTSEC_STATE_PATH__` | 主机安全状态 | 必填 | 实际路径（建议跟生成器放一起）；全新部署时会重建（见第 8 节） |
-| `__HOSTSEC_IP_BASELINE_PATH__` | 主机 IP 基线 | 必填 | 同上（全新部署时会重建，见第 8 节） |
-| `__USUALLY_KEY_PATH__` | 常用密钥归属地基线 | 必填 | 同上（全新部署时会重建，见第 8 节） |
-| `__RESOLUTIONS_PATH__` | 已处理事件登记 | 必填 | 实际路径（建议跟生成器放一起） |
-| `__AUTOBAN_STATE_PATH__` | 封禁记录 | 必填 | 实际路径（建议跟生成器放一起） |
-| `__AUTOBAN_7D_STATE_PATH__` | 7 天封禁计数 | 必填 | 同上 |
-| `__SMTP_HOST__` | 邮件服务器地址 | 必填 | 日报邮件的 SMTP 服务器（模板默认465，换别的邮箱服务商时改这里） |
-| `__SMTP_SENDER__` | 发件邮箱 | 必填 | 新主机发日报邮件用的邮箱（SMTP 账号） |
-| `__SMTP_RECEIVER__` | 收件邮箱 | 必填 | 接收日报邮件的邮箱 |
-| `__SMTP_PASSWORD__` | 发件邮箱密码 | 必填 | 发件邮箱的密码，不要外泄 |
-| `__IMAP_HOST__` | IMAP 服务器地址 | 可选 | 你的邮箱服务商的 IMAP 地址；生成器用它把已发的日报存进“已发送”。不用这功能时留着 |
-| `__IMAP_SENT_FOLDER__` | 已发送文件夹名 | 可选 | 你的邮箱“已发送”文件夹的 IMAP 名（如 `Sent`；中文名填 UTF-7 编码）。不用这功能时留着 |
-| `__OWNER_NAME__` | 所有者名字 | 必填 | 你的名字；看板页脚 © 署名用它，生成器也用它认出你自己的 SSH 钥匙（钥匙注释里带这个词的归到所有者）。 |
-| `__TAG_OWNER__` | 所有者行李牌代码 | 必填 | 所有者牌子上的 2–3 个大写字母（如 `OWN`）。 |
-| `__TAG_AGENT_A__` | 助手 A 行李牌代码 | 必填 | 助手 A 牌子上的 2–3 个大写字母（如 `AGA`）。 |
-| `__TAG_AGENT_B__` | 助手 B 行李牌代码 | 必填 | 助手 B 牌子上的 2–3 个大写字母（如 `AGB`）。 |
-| `__TAG_BACKUP__` | 备份行李牌代码 | 必填 | 备份用户牌子上的 2–3 个大写字母（如 `BAK`）。 |
-| `__TAG_LAN__` | 局域网行李牌代码 | 必填 | 局域网牌子上的 2–3 个大写字母（如 `LAN`）。 |
-| `__TAG_UNKNOWN__` | 未知行李牌代码 | 必填 | 无法归属的登录牌子上的 2–3 个大写字母（如 `FFF`）。 |
-| `__HOST_PUBLIC_IP__` | 本机公网 IP | 必填 | 本机自己的公网 IP（单个地址）；面板/SSH 有时会记下本机自己从公网 IP 登录，那不是陌生人 |
-| `__EGRESS_NET_1__` | 助手出口网段 1 | 可选 | 助手工具出口的网段（CIDR）；有多个按顺序填，`__EGRESS_NET_2__` 同理。没有助手工具连这台主机时两个都留着 |
-| `__EGRESS_NET_2__` | 助手出口网段 2 | 可选 | 同上 |
-| `__LAN_NET__` | 局域网网段 | 可选 | 你的局域网网段（CIDR），永不封禁的安全底线。这台主机没有局域网时留着 |
-| `__LAN_PREFIX__` | 局域网 IP 前缀 | 可选 | 你的局域网 IP 前缀（如 `10.20.`），生成器用它识别内网 IP、不做归属地查询。这台主机没有局域网时留着 |
-| `__MESH_NET_1__` | 组网 1 的网段 | 可选 | 组网 1 的网段（CIDR）。不用组网时留着 |
-| `__MESH_NET_2__` | 组网 2 的网段 | 可选 | 组网 2 的网段（CIDR）。不用组网时留着 |
-| `__AGENT_A_MESH_IP__` | 助手 A 的组网 IP | 可选 | 助手 A 节点的组网 IP；把它发来的 SSH 登录归到 "agent_a" 密钥标记。没有这个节点时留着 |
-| `__AGENT_B_MESH_IP__` | 助手 B 的组网 IP | 可选 | 助手 B 节点的组网 IP；把它发来的 SSH 登录归到 "agent_b" 密钥标记。没有这个节点时留着 |
+| `__A__` | 看板目录（放 `index.html` 和 `s-<key>.json` 的地方） | 必填 | 如 `/www/wwwroot/example.com/dashboard` |
+| `__B__` | nginx 访问日志目录 | 必填 | 新主机放站点日志的目录；每个站点一个 `<site>.log`，不要 `.error.log` |
+| `__C__` | 判定规则文件 | 必填 | 规则文件的实际路径（建议放 root 家目录或同级位置） |
+| `__D__` | nginx 封禁名单（生成器这边看到的） | 必填 | blocklist.conf 的路径；必须和下面 nginx 配置里的 `__AL__` 是同一个文件 |
+| `__E__` | 另一台主机的推送数据 | 可选 | 还监控第二台主机时才填：推送文件在本机的路径，如 `/home/<接收账号>/host-host2.json`。只监控本机时删掉生成器里读它的调用（见第 9 节） |
+| `__F__` | host 1 上接收账号的用户名 | 可选 | host 2 推送数据时用的 SSH 用户（接收账号）。只在多主机推送时需要；只监控一台主机时留着 |
+| `__G__` | 主机安全状态 | 必填 | 实际路径（建议跟生成器放一起）；全新部署时会重建（见第 8 节） |
+| `__H__` | 主机 IP 基线 | 必填 | 同上（全新部署时会重建，见第 8 节） |
+| `__I__` | 常用密钥归属地基线 | 必填 | 同上（全新部署时会重建，见第 8 节） |
+| `__J__` | 已处理事件登记 | 必填 | 实际路径（建议跟生成器放一起） |
+| `__K__` | 封禁记录 | 必填 | 实际路径（建议跟生成器放一起） |
+| `__L__` | 7 天封禁计数 | 必填 | 同上 |
+| `__M__` | 邮件服务器地址 | 必填 | 日报邮件的 SMTP 服务器（模板默认465，换别的邮箱服务商时改这里） |
+| `__N__` | 发件邮箱 | 必填 | 新主机发日报邮件用的邮箱（SMTP 账号） |
+| `__O__` | 收件邮箱 | 必填 | 接收日报邮件的邮箱 |
+| `__P__` | 发件邮箱密码 | 必填 | 发件邮箱的密码，不要外泄 |
+| `__Q__` | IMAP 服务器地址 | 可选 | 你的邮箱服务商的 IMAP 地址；生成器用它把已发的日报存进“已发送”。不用这功能时留着 |
+| `__R__` | 已发送文件夹名 | 可选 | 你的邮箱“已发送”文件夹的 IMAP 名（如 `Sent`；中文名填 UTF-7 编码）。不用这功能时留着 |
+| `__S__` | 所有者名字 | 必填 | 你的名字；看板页脚 © 署名用它，生成器也用它认出你自己的 SSH 钥匙（钥匙注释里带这个词的归到所有者）。 |
+| `__TAG_A__` | 行李牌代码 a | 必填 | 所有者牌子的简称（2–3 个大写字母）；浅色黄 `#ffcc00`。 |
+| `__TAG_B__` | 行李牌代码 b | 可选 | 第二个人牌子的简称（2–3 个大写字母）；浅色蓝 `#0071eb`。只有别人用自己的钥匙登录时才需要；没有这种来源时这个牌子不会出现，留着或随便填个代码都行。 |
+| `__TAG_C__` | 行李牌代码 c | 可选 | 第三个人牌子的简称（2–3 个大写字母）；浅色品红 `#eb002f`。同上。 |
+| `__TAG_D__` | 行李牌代码 d | 可选 | 自动拉取/备份账号牌子的简称（2–3 个大写字母）；浅色薄荷 `#00c7be`。只有这种账号登录时才需要；没有时这个牌子不会出现。 |
+| `__TAG_E__` | 行李牌代码 e | 可选 | 局域网牌子的简称（2–3 个大写字母）；浅色绿 `#34c759`。只有局域网登录时才需要；没有时这个牌子不会出现。 |
+| `__TAG_F__` | 行李牌代码 f | 必填 | 无法归属的登录牌子的简称（2–3 个大写字母）；浅色红 `#eb1000`。 |
+| `__T__` | 本机公网 IP | 必填 | 本机自己的公网 IP（单个地址）；面板/SSH 有时会记下本机自己从公网 IP 登录，那不是陌生人 |
+| `__U__` | 助手出口网段 1 | 可选 | 助手工具出口的网段（CIDR）；有多个按顺序填，`__V__` 同理。没有助手工具连这台主机时两个都留着 |
+| `__V__` | 助手出口网段 2 | 可选 | 同上 |
+| `__W__` | 局域网网段 | 可选 | 你的局域网网段（CIDR），永不封禁的安全底线。这台主机没有局域网时留着 |
+| `__X__` | 局域网 IP 前缀 | 可选 | 你的局域网 IP 前缀（如 `10.20.`），生成器用它识别内网 IP、不做归属地查询。这台主机没有局域网时留着 |
+| `__Y__` | 组网 1 的网段 | 可选 | 组网 1 的网段（CIDR）。不用组网时留着 |
+| `__Z__` | 组网 2 的网段 | 可选 | 组网 2 的网段（CIDR）。不用组网时留着 |
+| `__AA__` | 助手 A 的组网 IP | 可选 | 助手 A 节点的组网 IP；把它发来的 SSH 登录归到 "agent_a" 密钥标记。没有这个节点时留着 |
+| `__AB__` | 助手 B 的组网 IP | 可选 | 助手 B 节点的组网 IP；把它发来的 SSH 登录归到 "agent_b" 密钥标记。没有这个节点时留着 |
 
 #### 其他机器主机安全推送脚本
 
@@ -109,16 +109,16 @@ fail2ban 日志（可选）───────────────┘     
 
 | 占位符 | 是什么 | 必填？ | 新主机填什么 |
 |---|---|---|---|
-| `__PUSH_SSH_KEY__` | 推送主机数据的 SSH 密钥 | 必填 | host 2 上能 scp 到看板主机（host 1）的私钥；对应的公钥放到 host 1 的接收账号里 |
-| `__SSH_PORT__` | SSH 端口 | 必填 | 看板主机（host 1）的 SSH 端口 |
-| `__HOST2_PUSH_DEST__` | 推送目的地 | 必填 | host 2 推送数据的位置：`user@host1主机:文件名`（scp 到 host 1 的接收账号家目录） |
-| `__PUSH_USER__` | host 1 上接收账号的用户名 | 可选 | 同上；只监控一台主机时留着 |
-| `__LAN_NET__` | 局域网网段 | 可选 | 同上；host 2 没有局域网时留着 |
-| `__LAN_PREFIX__` | 局域网 IP 前缀 | 可选 | 同上 |
-| `__MESH_NET_1__` | 组网 1 的网段 | 可选 | 不用组网时留着 |
-| `__MESH_NET_2__` | 组网 2 的网段 | 可选 | 不用组网时留着 |
-| `__AGENT_A_MESH_IP__` | 助手 A 的组网 IP | 可选 | 没有这个节点时留着 |
-| `__AGENT_B_MESH_IP__` | 助手 B 的组网 IP | 可选 | 没有这个节点时留着 |
+| `__AC__` | 推送主机数据的 SSH 密钥 | 必填 | host 2 上能 scp 到看板主机（host 1）的私钥；对应的公钥放到 host 1 的接收账号里 |
+| `__AD__` | SSH 端口 | 必填 | 看板主机（host 1）的 SSH 端口 |
+| `__AE__` | 推送目的地 | 必填 | host 2 推送数据的位置：`user@host1主机:文件名`（scp 到 host 1 的接收账号家目录） |
+| `__F__` | host 1 上接收账号的用户名 | 可选 | 同上；只监控一台主机时留着 |
+| `__W__` | 局域网网段 | 可选 | 同上；host 2 没有局域网时留着 |
+| `__X__` | 局域网 IP 前缀 | 可选 | 同上 |
+| `__Y__` | 组网 1 的网段 | 可选 | 不用组网时留着 |
+| `__Z__` | 组网 2 的网段 | 可选 | 不用组网时留着 |
+| `__AA__` | 助手 A 的组网 IP | 可选 | 没有这个节点时留着 |
+| `__AB__` | 助手 B 的组网 IP | 可选 | 没有这个节点时留着 |
 
 #### 负责定时轮换看板数据的脚本
 
@@ -126,9 +126,9 @@ fail2ban 日志（可选）───────────────┘     
 
 | 占位符 | 是什么 | 必填？ | 新主机填什么 |
 |---|---|---|---|
-| `__DASHBOARD_DIR__` | 看板目录 | 必填 | 同上 |
-| `__DASHBOARD_INIT_PY__` | 生成器路径 | 必填 | 新主机上 `dashboard-init.py` 的实际路径，如 `/root/dashboard-init.py` |
-| `__REFRESH_SCRIPT__` | 本脚本的路径 | 必填 | 新主机上 `refresh-security-data.py` 的实际路径 |
+| `__A__` | 看板目录 | 必填 | 同上 |
+| `__AF__` | 生成器路径 | 必填 | 新主机上 `dashboard-init.py` 的实际路径，如 `/root/dashboard-init.py` |
+| `__AG__` | 本脚本的路径 | 必填 | 新主机上 `refresh-security-data.py` 的实际路径 |
 
 #### 定时任务
 
@@ -136,10 +136,10 @@ fail2ban 日志（可选）───────────────┘     
 
 | 占位符 | 是什么 | 必填？ | 新主机填什么 |
 |---|---|---|---|
-| `__SCRIPT_DIR__` | 生成器所在目录 | 必填 | 新主机上放 `dashboard-init.py` 的目录，如 `/root` |
-| `__REFRESH_SCRIPT__` | 30 分钟刷新脚本路径 | 必填 | 同上 |
-| `__BAN_WATCH_LOG__` | 30 分钟刷新的日志 | 必填 | 任意可写路径 |
-| `__DAILY_LOG__` | 07:00 全量的日志 | 必填 | 任意可写路径 |
+| `__AH__` | 生成器所在目录 | 必填 | 新主机上放 `dashboard-init.py` 的目录，如 `/root` |
+| `__AG__` | 30 分钟刷新脚本路径 | 必填 | 同上 |
+| `__AJ__` | 30 分钟刷新的日志 | 必填 | 任意可写路径 |
+| `__AK__` | 07:00 全量的日志 | 必填 | 任意可写路径 |
 
 #### 看板设置文件
 
@@ -147,9 +147,9 @@ fail2ban 日志（可选）───────────────┘     
 
 | 占位符 | 是什么 | 必填？ | 新主机填什么 |
 |---|---|---|---|
-| `__BLOCKLIST_PATH__` | nginx 封禁名单（nginx 这边看到的） | 必填 | blocklist.conf 的路径；必须和上面生成器里的 `__BLOCKLIST_CONF__` 是同一个文件 |
-| `__DASHBOARD_DOMAIN__` | 看板域名 | 必填 | 新主机的看板域名，如 `example.com` |
-| `__SITE_ROOT__` | 看板所在站点的根目录 | 必填 | 新主机该站点的根目录（dashboard 是其下的子目录） |
+| `__AL__` | nginx 封禁名单（nginx 这边看到的） | 必填 | blocklist.conf 的路径；必须和上面生成器里的 `__D__` 是同一个文件 |
+| `__AM__` | 看板域名 | 必填 | 新主机的看板域名，如 `example.com` |
+| `__AN__` | 看板所在站点的根目录 | 必填 | 新主机该站点的根目录（dashboard 是其下的子目录） |
 
 #### 网段白名单
 
@@ -157,10 +157,10 @@ fail2ban 日志（可选）───────────────┘     
 
 | 占位符 | 是什么 | 必填？ | 新主机填什么 |
 |---|---|---|---|
-| `__LAN_NET__` | 局域网网段 | 可选 | 同上 |
-| `__EGRESS_NET_1__` | 助手出口网段 1 | 可选 | 同上 |
-| `__EGRESS_NET_2__` | 助手出口网段 2 | 可选 | 同上 |
-| `__MESH_NET_1__` | 组网 1 的网段 | 可选 | 不用组网时留着 |
+| `__W__` | 局域网网段 | 可选 | 同上 |
+| `__U__` | 助手出口网段 1 | 可选 | 同上 |
+| `__V__` | 助手出口网段 2 | 可选 | 同上 |
+| `__Y__` | 组网 1 的网段 | 可选 | 不用组网时留着 |
 
 ### index.html.template
 
@@ -183,18 +183,18 @@ fail2ban 日志（可选）───────────────┘     
 - `SITE_DOTS`（站点颜色表）：把 `example.com`、`shop.example.com`、`api.example.com`、`blog.example.com`、`docs.example.com`、`support.example.com` 换成自己要监控的站点域名，颜色可留着或自己改。
 - `SITE_LABELS`（站点短名表）：把 `api.example.com`、`docs.example.com` 换成自己站点的域名和短名。
 - 主机名：模板里主机显示名是 `Host 1` 和 `Host 2`（`hostSection` 里的 `var name`）。改成自己的主机名，不要用真实主机名以外的信息（如 IP）。
-- 行李牌：每个登录来源有一块彩色行李牌，上面是简称（`__TAG_OWNER__`、`__TAG_AGENT_A__`、`__TAG_AGENT_B__`、`__TAG_BACKUP__`、`__TAG_LAN__`、`__TAG_UNKNOWN__`）。配色是 Apple 塑料质感（iOS 糖果色）：浅色黄 `#ffcc00`、蓝 `#0071eb`、品红 `#eb002f`、薄荷 `#00c7be`、绿 `#34c759`、红 `#eb1000`；深色同色相低饱和。简称改占位表里的值；想换配色改 `--tag-*-bg` 那几个变量。
+- 行李牌：每个登录来源有一块彩色行李牌，上面是简称（`__TAG_A__` 到 `__TAG_F__`）。六个位置是通用的：`__TAG_A__` 是所有者，`__TAG_F__` 是无法归属的登录，中间四个给其他登录来源（别的人、自动账号、局域网）。没有某类来源时对应的牌子根本不会出现，留着占位符或随便填个代码都行。配色是 Apple 塑料质感（iOS 糖果色）：浅色黄 `#ffcc00`、蓝 `#0071eb`、品红 `#eb002f`、薄荷 `#00c7be`、绿 `#34c759`、红 `#eb1000`；深色同色相低饱和。简称改占位表里的值；想换配色改 `--tag-*-bg` 那几个变量。
 - 演示数据不用改：模板里的演示（`__SAMPLE__`）用的是 `example.com` 系列假数据和随机私有 IP，不含真实地址。
 
 ### 监控多个站点
 
-看板显示的是 nginx 访问日志里出现过的所有站点（见 `__LOG_DIR__`），生成器里没有要配的站点列表。想给某个站点配颜色和短名，把它的域名加到 `index.html.template` 的 `SITE_DOTS` / `SITE_LABELS` 里。
+看板显示的是 nginx 访问日志里出现过的所有站点（见 `__B__`），生成器里没有要配的站点列表。想给某个站点配颜色和短名，把它的域名加到 `index.html.template` 的 `SITE_DOTS` / `SITE_LABELS` 里。
 
 4. 新主机先决条件
 
 - Python 3（3.6+ 都行；代码是按 3.6 写的，新版 Python 也能跑）。
 - nginx（或任何能 serving 静态文件的 web 服务器）+ 一个看板域名。
-- nginx 访问日志：每个站点一个文件，命名 `<site>.log`（站点名就是 文件名去掉 `.log`），放在 `__LOG_DIR__` 里。日志格式必须是 nginx combined（`_LOG_RE` 要的字段：IP、时间、方法、路径、状态码、 大小、UA）。如果新主机的日志格式不一样，要改生成器里的 `_LOG_RE`。
+- nginx 访问日志：每个站点一个文件，命名 `<site>.log`（站点名就是 文件名去掉 `.log`），放在 `__B__` 里。日志格式必须是 nginx combined（`_LOG_RE` 要的字段：IP、时间、方法、路径、状态码、 大小、UA）。如果新主机的日志格式不一样，要改生成器里的 `_LOG_RE`。
 - SSH 日志（主机安全栏要用）：脚本读 `/var/log/secure`（见第 3 节 “写死的路径”）。
 - fail2ban（可选）：没有它主机栏的 fail2ban 统计就是 0，不影响其他。
 - 生成器和刷新脚本要以能读日志、能写看板目录和 blocklist 的身份跑 （旧主机上是 root 跑 cron）。
@@ -205,16 +205,16 @@ fail2ban 日志（可选）───────────────┘     
 
 1. 新主机装好 Python 3、nginx，按第 4 节配好 vhost 和日志格式。
 2. 从这个目录把模板拷到新主机，填好第 3 节的占位符，去掉 `.template` 后缀：
-   - `dashboard-init.py.template` → `__SCRIPT_DIR__` 当 `dashboard-init.py` （如 `/root/dashboard-init.py`）
-   - `refresh-security-data.py.template` → `__REFRESH_SCRIPT__`
+   - `dashboard-init.py.template` → `__AH__` 当 `dashboard-init.py` （如 `/root/dashboard-init.py`）
+   - `refresh-security-data.py.template` → `__AG__`
    - `dashboard.cron.template` 的两行 → root 的 crontab（`crontab -e`）
    - `nginx-dashboard.conf.template` 的两段 → `nginx.conf` 的 http 段 和站点配置
-3. 从本目录拷看板页模板 `index.html.template`，按第 3 节末尾改好站点和主机名， 去掉 `.template` 后缀放到 `__DASHBOARD_DIR__` 当 `index.html`；再从本目录 `assets/` 拷 6 张图片（`fish-sprite.webp`、`fish-zero.webp`、`ie-redx.png`、 `medal-gold.png`、`medal-silver.png`、`medal-bronze.png`）到同一目录。 `s-<key>.json` 不用拷，新主机会自己生成。
-4. 配规则文件。从本目录拷 `.dashboard-rules.json.template`，填好里面的 占位符（`__LAN_NET__`、`__EGRESS_NET_1__`、 `__EGRESS_NET_2__`、`__MESH_NET_1__`），去掉 `.template` 后缀放到 `__RULES_PATH__` 当 `.dashboard-rules.json`。注意：如果这个文件没配好或坏了， 生成器会写未知看板（这是 2026-11-26 定下的无兜底规则），但封禁不停。 所以先确认规则文件就位再验证。
+3. 从本目录拷看板页模板 `index.html.template`，按第 3 节末尾改好站点和主机名， 去掉 `.template` 后缀放到 `__A__` 当 `index.html`；再从本目录 `assets/` 拷 6 张图片（`fish-sprite.webp`、`fish-zero.webp`、`ie-redx.png`、 `medal-gold.png`、`medal-silver.png`、`medal-bronze.png`）到同一目录。 `s-<key>.json` 不用拷，新主机会自己生成。
+4. 配规则文件。从本目录拷 `.dashboard-rules.json.template`，填好里面的 占位符（`__W__`、`__U__`、 `__V__`、`__Y__`），去掉 `.template` 后缀放到 `__C__` 当 `.dashboard-rules.json`。注意：如果这个文件没配好或坏了， 生成器会写未知看板（这是 2026-11-26 定下的无兜底规则），但封禁不停。 所以先确认规则文件就位再验证。
 5. 状态文件：不用拷，生成器会重建（见第 8 节）。
 6. nginx 里 include 封禁名单（模板第 1 段），`nginx -t` 通过后 reload。
-7. 手动跑一次全量验证：`cd __SCRIPT_DIR__ && python3 dashboard-init.py`， 确认 `__DASHBOARD_DIR__` 里生成了新的 `s-<key>.json`，用新 key 的 链接打开看板有数据，并且收到日报邮件。
-8. 手动跑一次 30 分钟刷新验证：`__REFRESH_SCRIPT__`，确认 `generated_at` 变了。
+7. 手动跑一次全量验证：`cd __AH__ && python3 dashboard-init.py`， 确认 `__A__` 里生成了新的 `s-<key>.json`，用新 key 的 链接打开看板有数据，并且收到日报邮件。
+8. 手动跑一次 30 分钟刷新验证：`__AG__`，确认 `generated_at` 变了。
 9. 有第二台主机时接跨主机线（第 9 节）。
 10. 观察一个完整统计时段（07:00→22:00），确认评级、封禁、主机三栏 都正常，再切 DNS。
 
@@ -234,9 +234,9 @@ fail2ban 日志（可选）───────────────┘     
 把看板从旧主机迁到新主机。按第 5 节走，不同的地方如下：
 
 1. 先决条件和模板：跟第 5 节第 1–3 步一样。
-2. 规则文件：把旧主机的 `.dashboard-rules.json` 拷到 `__RULES_PATH__` （不用这个目录里的 `.dashboard-rules.json.template`）。
+2. 规则文件：把旧主机的 `.dashboard-rules.json` 拷到 `__C__` （不用这个目录里的 `.dashboard-rules.json.template`）。
 3. 状态文件：把旧主机上第 8 节里写着“拷”的那三个拷过来（不用等 生成器重建）。
-4. 邮箱密码：把旧主机 `dashboard-init.py` 里的 `SENDER_PASSWORD` 原样 拷进 `__SMTP_PASSWORD__`，不要重设、不要外泄。
+4. 邮箱密码：把旧主机 `dashboard-init.py` 里的 `SENDER_PASSWORD` 原样 拷进 `__P__`，不要重设、不要外泄。
 5. nginx、验证跑一遍、跨主机线：跟第 5 节第 6–9 步一样。
 6. 观察一个完整统计时段（07:00→22:00），确认评级、封禁、主机三栏 都正常，再切 DNS、停旧主机。旧主机不要停太早。
 
@@ -265,9 +265,9 @@ fail2ban 日志（可选）───────────────┘     
 30 6 * * * /usr/bin/python3 /root/push-host-data.py --push-host >> /root/host-push.log 2>&1
 ```
 
-`--push-host` 只采集 host 2 本机的主机安全数据（SSH 登录、面板登录、 密钥变动），走接收账号的 SSH 通道 scp 到 host 1 的 `__HOST2_JSON_PATH__`（如 `/home/<接收账号>/host-host2.json`，在接收 账号的家目录里）。不发邮件。host 1 早上 07:00 生成看板时读这个文件， 把 host 2 那行合并进主机栏。推送日志在 host 2 的 `/root/host-push.log`。 同一个 `--push-host` 在 30 分钟刷新脚本里（第 5 节第 2 步）每 30 分钟 （06:30–22:00）也会跑一次，所以 host 2 的数据全天都保持新鲜。
+`--push-host` 只采集 host 2 本机的主机安全数据（SSH 登录、面板登录、 密钥变动），走接收账号的 SSH 通道 scp 到 host 1 的 `__E__`（如 `/home/<接收账号>/host-host2.json`，在接收 账号的家目录里）。不发邮件。host 1 早上 07:00 生成看板时读这个文件， 把 host 2 那行合并进主机栏。推送日志在 host 2 的 `/root/host-push.log`。 同一个 `--push-host` 在 30 分钟刷新脚本里（第 5 节第 2 步）每 30 分钟 （06:30–22:00）也会跑一次，所以 host 2 的数据全天都保持新鲜。
 
-**新部署时怎么接。** host 2 上拷 `push-host-data.py.template`，把占位符 （网段占位符和推送占位符 `__PUSH_SSH_KEY__`、`__SSH_PORT__`、 `__HOST2_PUSH_DEST__`）填好，再加上面那行 06:30 的 cron。host 1 上把 `__HOST2_JSON_PATH__` 填成推送文件的路径。只监控一台主机时，推送整个 不用接，把生成器里读 `__HOST2_JSON_PATH__` 的调用（`_read_host2`）删掉， 主机栏就只剩本机。
+**新部署时怎么接。** host 2 上拷 `push-host-data.py.template`，把占位符 （网段占位符和推送占位符 `__AC__`、`__AD__`、 `__AE__`）填好，再加上面那行 06:30 的 cron。host 1 上把 `__E__` 填成推送文件的路径。只监控一台主机时，推送整个 不用接，把生成器里读 `__E__` 的调用（`_read_host2`）删掉， 主机栏就只剩本机。
 
 - **host 2 → 看板主机（30 分钟刷新触发）**：host 2 每 30 分钟远程触发 host 1 刷新。新主机上直接用本地 cron 跑 30 分钟刷新（第 5 节第 2 步） 即可，不必再走 host 2 远程触发。
 

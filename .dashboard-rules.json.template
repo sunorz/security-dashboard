@@ -1,6 +1,6 @@
 {
   "autoban_safe_nets": {
-    "cidrs": ["10.0.0.0/8", "172.16.0.0/12", "__LAN_NET__", "192.168.0.0/16", "__MESH_NET_1__", "169.254.0.0/16"],
+    "cidrs": ["10.0.0.0/8", "172.16.0.0/12", "__W__", "192.168.0.0/16", "__Y__", "169.254.0.0/16"],
     "note": "Never-ban networks (LAN / mesh networks / link-local)."
   },
   "blog_exact_paths": {
@@ -16,7 +16,7 @@
     "note": "IPs not counted as attacks (localhost)."
   },
   "exclude_nets": {
-    "cidrs": ["__EGRESS_NET_1__", "__EGRESS_NET_2__"],
+    "cidrs": ["__U__", "__V__"],
     "note": "Assistant tool egress networks, not counted as attacks."
   },
   "good_bots": {
