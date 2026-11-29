@@ -41,12 +41,12 @@
     --gc-t: rgba(207, 31, 20, 0.12); --gd-t: rgba(25, 25, 25, 0.08);
     --ga-ink: #1e7a3c; --gb-ink: #93700a; --gc-ink: #b01a10; --gd-ink: #26221d;
     --seg-bg: rgba(255, 255, 255, 0.65);
-    --tag-own-bg: #eee42b; --tag-own-ink: #000000;
-    --tag-aga-bg: #6b74f3; --tag-aga-ink: #ffffff;
-    --tag-agb-bg: #da2bee; --tag-agb-ink: #ffffff;
-    --tag-bak-bg: #2be7ee; --tag-bak-ink: #000000;
-    --tag-lan-bg: #2bee45; --tag-lan-ink: #000000;
-    --tag-fff-bg: #ef4538; --tag-fff-ink: #ffffff;
+    --tag-own-bg: #ffcc00; --tag-own-ink: #000000;
+    --tag-aga-bg: #0071eb; --tag-aga-ink: #ffffff;
+    --tag-agb-bg: #eb002f; --tag-agb-ink: #ffffff;
+    --tag-bak-bg: #00c7be; --tag-bak-ink: #000000;
+    --tag-lan-bg: #34c759; --tag-lan-ink: #000000;
+    --tag-fff-bg: #eb1000; --tag-fff-ink: #ffffff;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --radius-card: 14px;
     --radius-sm: 8px;
@@ -86,11 +86,11 @@
       --gc-t: rgba(217, 43, 31, 0.20); --gd-t: rgba(201, 194, 180, 0.08);
       --ga-ink: #34a853; --gb-ink: #f2c018; --gc-ink: #e8705f; --gd-ink: #c9c2b4;
       --seg-bg: rgba(255, 255, 255, 0.07);
-      --tag-own-bg: #706d43; --tag-own-ink: #ffffff;
-      --tag-aga-bg: #434670; --tag-aga-ink: #ffffff;
-      --tag-agb-bg: #6c4370; --tag-agb-ink: #ffffff;
-      --tag-bak-bg: #436e70; --tag-bak-ink: #ffffff;
-      --tag-lan-bg: #437049; --tag-lan-ink: #ffffff;
+      --tag-own-bg: #706743; --tag-own-ink: #ffffff;
+      --tag-aga-bg: #435970; --tag-aga-ink: #ffffff;
+      --tag-agb-bg: #70434c; --tag-agb-ink: #ffffff;
+      --tag-bak-bg: #43706b; --tag-bak-ink: #ffffff;
+      --tag-lan-bg: #43704e; --tag-lan-ink: #ffffff;
       --tag-fff-bg: #704643; --tag-fff-ink: #ffffff;
     }
   }
