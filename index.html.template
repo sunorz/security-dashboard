@@ -1933,7 +1933,7 @@
     if (dCause === 2 || dCause === 3) { var akC = pick(['SRV', 'OPS', 'ADM', 'DEV']); hAK = ri(0, 1) ? { added: [{ who: akC, count: 1 }], removed: [] } : { added: [], removed: [{ who: akC, count: 1 }] }; }
     var dWhat = dCause === 2 ? 'Linux 本时段授权密钥名单有变动，其余登录正常。' : dCause === 3 ? 'Linux 本时段出现 1 次异常登录，授权密钥名单也有变动。' : 'Linux 本时段出现 1 次异常登录，其余登录正常。';
     var dAct = dCause === 2 ? '立即核对密钥名单的变动是谁做的。' : dCause === 3 ? '立即核查异常登录，并核对密钥名单的变动。' : '立即核查异常登录用到的密钥与来源。';
-    function hev(ip, loc, who, bulk, count, t1, t2) { return { ip: ip, user: 'hacker', loc: loc, method: 'key', ok: true, known: true, key_known: true, anomaly: false, who: who, note: null, bulk: bulk, count: count, first: fmd(t1), last: fmd(t2) }; }
+    function hev(ip, loc, who, bulk, count, t1, t2) { return { ip: ip, user: 'root', loc: loc, method: 'key', ok: true, known: true, key_known: true, anomaly: false, who: who, note: null, bulk: bulk, count: count, first: fmd(t1), last: fmd(t2) }; }
     var evs = [];
     var CODES = ['SRV', 'OPS', 'ADM', 'DEV'];
     var ni = ri(4, 6), ii2, net, t1, t2;
