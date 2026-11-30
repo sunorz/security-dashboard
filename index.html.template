@@ -1093,7 +1093,13 @@
     });
     // Scrolling the page dismisses the fingerprint tip: the tag it points
     // at scrolls away, so a fixed tip would be left floating nowhere.
-    window.addEventListener('scroll', function () { tip.classList.remove('on'); }, { capture: true, passive: true });
+    // Wheel/touchmove are covered too: a browser check found the plain
+    // scroll listener alone did not dismiss the tip on every scroll.
+    var hideTip = function () { tip.classList.remove('on'); };
+    window.addEventListener('scroll', hideTip, { capture: true, passive: true });
+    document.addEventListener('scroll', hideTip, { capture: true, passive: true });
+    window.addEventListener('wheel', hideTip, { capture: true, passive: true });
+    window.addEventListener('touchmove', hideTip, { capture: true, passive: true });
   })();
   function locHtml(loc) {
     if (!loc) return '';
@@ -1423,30 +1429,23 @@
       if (h.authkeys_alert) {
         var aa = h.authkeys_alert;
         var aParts = [];
-        // Known key: the luggage tag itself, standing where the
-        // parentheses used to be (no parentheses, no code text).
-        // Unknown key: clean text of the last 6 fingerprint chars,
-        // so several unknown keys in one change can be told apart.
+        // Key-change prompt is plain text, no luggage tag: one sentence
+        // per key, with the code (known key) or the last 6 fingerprint
+        // chars (unknown key) in parentheses.
         var aPart = function (verb, arr) {
-          var known = (arr || []).filter(function (a) { return a && a.who && a.who !== '⚠'; });
-          var unknown = (arr || []).filter(function (a) { return a && (!a.who || a.who === '⚠'); });
           var out = [];
-          if (known.length) {
-            var n = known.reduce(function (s2, a) { return s2 + (a.count ? a.count : 1); }, 0);
-            out.push(verb + ' ' + n + ' 把 ' +
-              known.map(function (a) { return whoChip(a.who); }).join('、'));
-          }
-          if (unknown.length) {
-            var m = unknown.reduce(function (s2, a) { return s2 + (a.count ? a.count : 1); }, 0);
-            var tails = unknown.map(function (a) { return a.fp6 ? esc(a.fp6) : '未知'; });
-            out.push(verb + ' ' + m + ' 把未知的 ' + tails.join('、'));
-          }
+          (arr || []).forEach(function (a) {
+            if (!a) return;
+            var id = (a.who && a.who !== '⚠') ? a.who : (a.fp6 ? a.fp6 : '未知');
+            var n = a.count ? a.count : 1;
+            out.push(n > 1 ? n + ' 把密钥（' + esc(id) + '）' + verb : '密钥（' + esc(id) + '）' + verb);
+          });
           return out;
         };
-        if (aa.added && aa.added.length) aParts.push.apply(aParts, aPart('新增', aa.added));
-        if (aa.removed && aa.removed.length) aParts.push.apply(aParts, aPart('移除', aa.removed));
+        if (aa.added && aa.added.length) aParts.push.apply(aParts, aPart('被重新添加', aa.added));
+        if (aa.removed && aa.removed.length) aParts.push.apply(aParts, aPart('被移除', aa.removed));
         s += '<div class="hrow"><span class="hk">' + icon('key') + '授权密钥</span><span class="hv">' +
-          '授权密钥有变动：' + aParts.join(' / ') +
+          aParts.join('、') +
           (aa.changed_at ? '（文件时间 ' + esc(aa.changed_at) + '）' : '') +
           '</span></div>';
       }
@@ -1463,9 +1462,14 @@
       });
       var ok = okIndiv.reduce(function (a, x) { return a + (x.count || 0); }, 0);
       if (h.ssh_anomaly > 0) {
+        // Anomaly prompt is plain text: the count plus the last 6 chars
+        // of each unknown key's fingerprint, so several unknown keys
+        // in one period can be told apart.
+        var anomTails = (h.ssh_events || []).filter(function (e) { return e.anomaly && e.fp6; }).map(function (e) { return e.fp6; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
         s += '<div class="hrow"><span class="hk">' + icon('alert') + '异常登录</span><span class="hv">' +
           '<b>' + h.ssh_anomaly +
-          '</b> 次成功登录未通过已知密钥验证</span></div>';
+          '</b> 次成功登录未通过已知密钥验证' +
+          (anomTails.length ? '（' + anomTails.map(function (t) { return esc(t); }).join('、') + '）' : '') + '</span></div>';
       }
       if (ok > 0) {
         s += '<div class="hrow"><span class="hk">' + icon('login') + 'SSH 成功登录</span><span class="hv"><b>' +
