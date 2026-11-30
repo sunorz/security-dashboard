@@ -528,7 +528,7 @@
   }
   /* A torn stub that carries a fingerprint tail is clickable: the cursor
      becomes a hand, and tapping it pops the fingerprint tail. */
-  .who[data-fp6] { cursor: pointer; }
+  .who[data-fp6], .who[data-fp6] svg { cursor: pointer; }
   .fp-tip {
     position: fixed; z-index: 999; display: none;
     background: var(--hl); color: var(--text);
