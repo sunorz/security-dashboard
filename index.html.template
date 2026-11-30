@@ -1460,11 +1460,18 @@
         var mtxt = function (m) {
           return '<span class="mchip">' + (m === 'key' ? 'KEY' : 'PWD') + '</span>';
         };
-        var mwho = function (ok, method, who) {
+        var mwho = function (ok, method, who, fp6) {
           // A letter tag already identifies the key/channel: on a key
           // success it replaces the KEY chip instead of duplicating it.
           // A PWD chip on a (password) success stays — it is the alarm.
-          if (ok && who && method === 'key') return whoChip(who);
+          // An unknown key (FFF torn stub) shows the last 6 chars of its
+          // fingerprint in a grey chip right after the stub, so several
+          // unknown keys in one day can be told apart.
+          if (ok && who && method === 'key') {
+            var tag = whoChip(who);
+            if (who === '\u26a0' && fp6) tag += '<span class="mchip">' + esc(fp6) + '</span>';
+            return tag;
+          }
           return mtxt(method) + (who ? whoChip(who) : '');
         };
         var rtxt = function (e) {
@@ -1493,7 +1500,7 @@
             (e.note ? ' <span class="more">' + (e.anomaly ? '' : '留意·') + esc(e.note) + '</span>' : '') +
             '</td>' +
             '<td class="mono">' + esc(e.user || '') + '</td>' +
-            '<td class="mcell">' + mwho(e.ok, e.method, e.who) + '</td>' +
+            '<td class="mcell">' + mwho(e.ok, e.method, e.who, e.fp6) + '</td>' +
             '<td>' + rtxt(e) + '</td>' +
             '<td class="count">' + e.count + '</td>' +
             '<td>' + recordTime(e.first, e.last) + '</td></tr>';
@@ -1509,7 +1516,7 @@
             '<span class="acard-count">' + esc(e.count) + '<small> 次</small></span></div>' +
             '<div class="login-meta"><span>' + (e.loc ? locDisp(e) : '未知位置') + '</span>' +
             recordTime(e.first, e.last) + '</div>' +
-            '<div class="login-tags">' + rtxt(e) + mwho(e.ok, e.method, e.who) +
+            '<div class="login-tags">' + rtxt(e) + mwho(e.ok, e.method, e.who, e.fp6) +
             (e.user ? '<span class="more"><span class="mono">' + esc(e.user) + '</span></span>' : '') + '</div>' +
             (e.note ? '<p class="login-note">' + (e.anomaly ? '' : '留意·') + esc(e.note) + '</p>' : '') +
             '</div>';
@@ -1947,7 +1954,7 @@
     var fparts = nfailT === 0 ? [] : distribute(nfailT, ri(1, 3), 1);
     var nfail = fparts.reduce(function (a, b) { return a + b; }, 0);
     var ftop = fparts.map(function (c) { return { ip: pubIp(), count: c, loc: pick(LOCS), known: false }; });
-    if (hAnom) { var aWho = akAdd ? akC : '⚠'; var at1 = randTime(), at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; if (akAdd && akT && at1 <= akT) { at1 = new Date(Math.min(now.getTime(), akT.getTime() + ri(60, 3600) * 1000)); at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; } evs.push({ ip: pubIp(), user: 'hacker', loc: pick(LOCS), method: 'key', ok: true, known: false, key_known: false, anomaly: true, who: aWho, note: null, bulk: null, count: 1, first: fmd(at1), last: fmd(at2) }); }
+    if (hAnom) { var aWho = akAdd ? akC : '⚠'; var at1 = randTime(), at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; if (akAdd && akT && at1 <= akT) { at1 = new Date(Math.min(now.getTime(), akT.getTime() + ri(60, 3600) * 1000)); at2 = new Date(at1.getTime() + ri(60, 600) * 1000); if (at2 > now) at2 = now; } evs.push({ ip: pubIp(), user: 'hacker', loc: pick(LOCS), method: 'key', ok: true, known: false, key_known: false, anomaly: true, who: aWho, fp6: (function(){ var h='0123456789abcdef', s=''; for (var i=0;i<6;i++) s+=h[ri(0,15)]; return s; })(), note: null, bulk: null, count: 1, first: fmd(at1), last: fmd(at2) }); }
     var hwhat = hl === 'A' ? 'Linux 本时段风平浪静，登录全部正常。' : hl === 'B' ? 'Linux 本时段有 ' + nfail + ' 次失败登录，均未成功。' : hl === 'C' ? 'Linux 本时段失败登录 ' + nfail + ' 次，数量偏多。' : dWhat;
     var haction = hl === 'A' ? '无需任何操作。' : hl === 'B' ? '无需操作，扫一眼即可。' : hl === 'C' ? '检查失败登录的来源地址，确认都是误报。' : dAct;
     var host = { window: [fdtm(start), fdtm(now)], ssh_failed: nfail, ssh_anomaly: hAnom, authkeys_alert: hAK, ssh_failed_top: ftop, ssh_ok: evs.map(function (e) { return { ip: e.ip, count: e.count, known: e.known, loc: e.loc, bulk: e.bulk, who: e.who, key_known: e.key_known, anomaly: e.anomaly, note: null }; }), ssh_events: evs, panel: { ok: 0, ok_ips: [], failed: 0 }, fail2ban: { banned_now: 0, banned_window: 0 }, waf_blocked: 0, generated_at: fdt(now), anomaly_done: false };

@@ -1608,17 +1608,20 @@ def _host_ssh_lists(failed_ips, ok_ips, known, events, auth_fps,
     merged = {}
     mseq = []
     for e in event_rows:
+        _fp = e.get("fp") or ""
         row = {"ip": e["ip"], "loc": e["loc"], "method": e["method"],
                "app": e.get("app"),
                "ok": e["ok"], "known": e["known"],
                "key_known": e["key_known"], "anomaly": e["anomaly"],
                "who": e.get("who"), "note": e["note"], "user": e["user"],
                "bulk": _bulk(e["ip"]), "count": e["count"],
-               "first": e["first"], "last": e["last"]}
+               "first": e["first"], "last": e["last"],
+               "fp6": (_fp[-6:] if (e.get("anomaly") and e.get("method") == "key" and _fp) else None)}
         if e["ok"]:
             mk = (row["ip"], row["loc"], row["method"], row["ok"],
                   row["known"], row["key_known"], row["anomaly"],
-                  row["who"], row["note"], row["bulk"], row["user"])
+                  row["who"], row["note"], row["bulk"], row["user"],
+                  row.get("fp6"))
         else:
             mk = ("fail", len(mseq))
         m = merged.get(mk)
