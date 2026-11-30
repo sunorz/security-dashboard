@@ -1420,25 +1420,28 @@
       if (h.authkeys_alert) {
         var aa = h.authkeys_alert;
         var aParts = [];
-        var aName = function (a) {
-          if (a && a.who && a.who !== '⚠') {
-            return esc(a.who);
+        // Known key: the luggage tag itself, standing where the
+        // parentheses used to be (no parentheses, no code text).
+        // Unknown key: clean text of the last 6 fingerprint chars,
+        // so several unknown keys in one change can be told apart.
+        var aPart = function (verb, arr) {
+          var known = (arr || []).filter(function (a) { return a && a.who && a.who !== '⚠'; });
+          var unknown = (arr || []).filter(function (a) { return a && (!a.who || a.who === '⚠'); });
+          var out = [];
+          if (known.length) {
+            var n = known.reduce(function (s2, a) { return s2 + (a.count ? a.count : 1); }, 0);
+            out.push(verb + ' ' + n + ' 把 ' +
+              known.map(function (a) { return whoChip(a.who); }).join('、'));
           }
-          return whoChip('⚠');
+          if (unknown.length) {
+            var m = unknown.reduce(function (s2, a) { return s2 + (a.count ? a.count : 1); }, 0);
+            var tails = unknown.map(function (a) { return a.fp6 ? esc(a.fp6) : '未知'; });
+            out.push(verb + ' ' + m + ' 把未知的 ' + tails.join('、'));
+          }
+          return out;
         };
-        var aTot = function (arr) {
-          return (arr || []).reduce(function (s2, a) {
-            return s2 + (a && a.count ? a.count : 1);
-          }, 0);
-        };
-        if (aa.added && aa.added.length) {
-          aParts.push('新增 ' + aTot(aa.added) + ' 把（' +
-            aa.added.map(aName).join('、') + '）');
-        }
-        if (aa.removed && aa.removed.length) {
-          aParts.push('移除 ' + aTot(aa.removed) + ' 把（' +
-            aa.removed.map(aName).join('、') + '）');
-        }
+        if (aa.added && aa.added.length) aParts.push.apply(aParts, aPart('新增', aa.added));
+        if (aa.removed && aa.removed.length) aParts.push.apply(aParts, aPart('移除', aa.removed));
         s += '<div class="hrow"><span class="hk">' + icon('key') + '授权密钥</span><span class="hv">' +
           '授权密钥有变动：' + aParts.join(' / ') +
           (aa.changed_at ? '（文件时间 ' + esc(aa.changed_at) + '）' : '') +
@@ -1966,7 +1969,7 @@
     var hl = pick(LV);
     var dCause = hl === 'D' ? ri(1, 3) : 0;
     var hAK = null, akAdd = false, akC = null, akT = null;
-    if (dCause === 2 || dCause === 3) { akAdd = ri(0, 1) === 1; akC = akAdd ? (ri(0, 3) ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])) : (ri(0, 2) === 0 ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])); akT = randTime(); hAK = akAdd ? { added: [{ who: akC, count: 1 }], removed: [], changed_at: fmd(akT) } : { added: [], removed: [{ who: akC, count: 1 }], changed_at: fmd(akT) }; if (akAdd && dCause === 2) dCause = 3; }
+    if (dCause === 2 || dCause === 3) { akAdd = ri(0, 1) === 1; akC = akAdd ? (ri(0, 3) ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])) : (ri(0, 2) === 0 ? '⚠' : pick(['SRV', 'OPS', 'ADM', 'DEV'])); akT = randTime(); var akFp6 = null; if (akC === '⚠') { var _h = '0123456789abcdef'; akFp6 = ''; for (var _i = 0; _i < 6; _i++) akFp6 += _h[ri(0, 15)]; } var akEntry = akFp6 ? { who: akC, count: 1, fp6: akFp6 } : { who: akC, count: 1 }; hAK = akAdd ? { added: [akEntry], removed: [], changed_at: fmd(akT) } : { added: [], removed: [akEntry], changed_at: fmd(akT) }; if (akAdd && dCause === 2) dCause = 3; }
     var hAnom = (dCause === 1 || dCause === 3) ? 1 : 0;
     var dWhat = dCause === 2 ? 'Linux 本时段授权密钥名单有变动，其余登录正常。' : dCause === 3 ? 'Linux 本时段出现 1 次异常登录，授权密钥名单也有变动。' : 'Linux 本时段出现 1 次异常登录，其余登录正常。';
     var dAct = dCause === 2 ? '立即核对密钥名单的变动是谁做的。' : dCause === 3 ? '立即核查异常登录，并核对密钥名单的变动。' : '立即核查异常登录用到的密钥与来源。';

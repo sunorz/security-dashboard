@@ -1033,6 +1033,11 @@ def _authkeys_change(auth_fps, letters=None):
     _add_c = {}
     _rem_c = {}
     _add_fps = {}
+    # Unknown keys are not aggregated: each one gets its own entry carrying
+    # the last 6 chars of its real fingerprint, so several unknown keys in
+    # one change can be told apart. Known keys still aggregate by code.
+    _add_unknown = []
+    _rem_unknown = []
     changed_users = []
     for u in set(cur) | set(prev):
         new = set(cur.get(u, []))
@@ -1041,13 +1046,21 @@ def _authkeys_change(auth_fps, letters=None):
             changed_users.append(u)
             for _fp in sorted(new - old):
                 _w = (letters or {}).get((u, _fp), "⚠")
-                _add_c[_w] = _add_c.get(_w, 0) + 1
+                if _w == "⚠":
+                    _add_unknown.append(_fp[-6:])
+                else:
+                    _add_c[_w] = _add_c.get(_w, 0) + 1
                 _add_fps.setdefault(u, []).append(_fp)
             for _fp in sorted(old - new):
                 _w = (prev_letters.get(u) or {}).get(_fp, "⚠")
-                _rem_c[_w] = _rem_c.get(_w, 0) + 1
+                if _w == "⚠":
+                    _rem_unknown.append(_fp[-6:])
+                else:
+                    _rem_c[_w] = _rem_c.get(_w, 0) + 1
     added = [{"who": w, "count": n} for w, n in sorted(_add_c.items())]
+    added += [{"who": "⚠", "count": 1, "fp6": f} for f in sorted(_add_unknown)]
     removed = [{"who": w, "count": n} for w, n in sorted(_rem_c.items())]
+    removed += [{"who": "⚠", "count": 1, "fp6": f} for f in sorted(_rem_unknown)]
     if not added and not removed:
         return None
     mt = None
