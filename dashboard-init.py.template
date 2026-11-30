@@ -1970,7 +1970,13 @@ def _grade_host_impl(key, entry, now):
                         "Agent 即可取消标记；不认识的来源立即处理")
         return {"level": "B", "what": "；".join(whats) + "。",
                 "action": "；".join(acts) + "。"}
-    return {"level": "A", "what": "本时段风平浪静，登录全部正常。",
+    ssh_total = sum(int(e.get("count") or 0) for e in (entry.get("ssh_ok") or []))
+    panel_ok = int((entry.get("panel") or {}).get("ok") or 0)
+    if ssh_total + panel_ok == 0:
+        what = "本时段风平浪静，没有任何登录。"
+    else:
+        what = "本时段风平浪静，登录全部正常。"
+    return {"level": "A", "what": what,
             "action": "无需任何操作。"}
 
 
