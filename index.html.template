@@ -727,6 +727,8 @@
 @media (min-width:720px) {
   #view-web .web-section, .web-section-body { display:contents; }
   #view-web .web-section > summary, .web-mobile-empty { display:none; }
+  /* IP封禁列表与上方攻击者排名留出与其它区块一致的间距：.acards 本身无下边距，只靠末张卡片的 8px 会贴得太近。 */
+  #web-autobans .t2 { margin-top: 24px; }
 }
 
   /* Record hierarchy shared by host lists, login details and web rankings. */
