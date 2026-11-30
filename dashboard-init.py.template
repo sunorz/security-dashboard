@@ -1977,7 +1977,7 @@ def _grade_host_impl(key, entry, now):
             top = (entry.get("ssh_failed_top") or [{}])[0]
             if top.get("ip"):
                 w += "（主要来源 %s）" % top.get("ip")
-            whats.append(w + "，均未成功")
+            whats.append(w)
             acts.append("失败登录无需操作，只是有人试门，未得手")
         if stranger > 0:
             whats.append("有 %d 次已授权密钥从陌生归属地成功登录"
