@@ -1091,6 +1091,9 @@
         tip.classList.remove('on');
       }
     });
+    // Scrolling the page dismisses the fingerprint tip: the tag it points
+    // at scrolls away, so a fixed tip would be left floating nowhere.
+    window.addEventListener('scroll', function () { tip.classList.remove('on'); }, { capture: true, passive: true });
   })();
   function locHtml(loc) {
     if (!loc) return '';
