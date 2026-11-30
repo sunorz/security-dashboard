@@ -1468,8 +1468,8 @@
         var anomTails = (h.ssh_events || []).filter(function (e) { return e.anomaly && e.fp6; }).map(function (e) { return e.fp6; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
         s += '<div class="hrow"><span class="hk">' + icon('alert') + '异常登录</span><span class="hv">' +
           '<b>' + h.ssh_anomaly +
-          '</b> 次成功登录未通过已知密钥验证' +
-          (anomTails.length ? '（' + anomTails.map(function (t) { return esc(t); }).join('、') + '）' : '') + '</span></div>';
+          '</b> 次使用未认证的密钥' +
+          (anomTails.length ? '（' + anomTails.map(function (t) { return esc(t); }).join('、') + '）' : '') + '登录成功</span></div>';
       }
       if (ok > 0) {
         s += '<div class="hrow"><span class="hk">' + icon('login') + 'SSH 成功登录</span><span class="hv"><b>' +
