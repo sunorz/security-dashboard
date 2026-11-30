@@ -526,6 +526,18 @@
     --tag-ink: var(--text);
     color: var(--tag-ink);
   }
+  /* A torn stub that carries a fingerprint tail is clickable: the cursor
+     becomes a hand, and tapping it pops the fingerprint tail. */
+  .who[data-fp6] { cursor: pointer; }
+  .fp-tip {
+    position: fixed; z-index: 999; display: none;
+    background: var(--hl); color: var(--text);
+    font-family: var(--mono); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.05em; padding: 4px 9px; border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18); white-space: nowrap;
+    pointer-events: none;
+  }
+  .fp-tip.on { display: block; }
   .who.c-__TAG_A__ { --tag-bg: var(--tag-__TAG_A__-bg); --tag-ink: var(--tag-__TAG_A__-ink); }
   .who.c-__TAG_B__ { --tag-bg: var(--tag-__TAG_B__-bg); --tag-ink: var(--tag-__TAG_B__-ink); }
   .who.c-__TAG_C__ { --tag-bg: var(--tag-__TAG_C__-bg); --tag-ink: var(--tag-__TAG_C__-ink); }
@@ -1060,6 +1072,26 @@
     return '<span class="appicon" style="color:' + (APP_ICON_COLORS[app] || '#242424') + '" title="' + esc(app) + '"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="' + p + '"/></svg></span>';
   }
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.className === 'flag') { var sp = document.createElement('span'); sp.className = 'cchip'; sp.textContent = t.alt || ''; t.replaceWith(sp); } }, true);
+  // Tap/click a torn unknown-key stub to pop its fingerprint tail (last 6).
+  (function () {
+    var tip = document.createElement('div');
+    tip.id = 'fp-tip'; tip.className = 'fp-tip'; tip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tip);
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('.who[data-fp6]') : null;
+      if (t) {
+        var r = t.getBoundingClientRect();
+        tip.textContent = t.getAttribute('data-fp6') || '';
+        tip.classList.add('on');
+        var w = tip.offsetWidth;
+        tip.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, r.left + r.width / 2 - w / 2)) + 'px';
+        tip.style.top = (r.bottom + 6) + 'px';
+        ev.stopPropagation();
+      } else {
+        tip.classList.remove('on');
+      }
+    });
+  })();
   function locHtml(loc) {
     if (!loc) return '';
     if (loc === '组网' || loc === '局域网' || loc === '本机' || loc === '未知') {
@@ -1340,10 +1372,13 @@
     var WHO_CLS = { '__TAG_A__': ' c-__TAG_A__', '__TAG_B__': ' c-__TAG_B__', '__TAG_C__': ' c-__TAG_C__',
       '__TAG_D__': ' c-__TAG_D__', '__TAG_E__': ' c-__TAG_E__',
       'ADM': ' c-__TAG_A__', 'DEV': ' c-__TAG_B__', 'OPS': ' c-__TAG_C__', 'SRV': ' c-__TAG_D__' };
-    function whoChip(w) {
+    function whoChip(w, fp6) {
       if (!w) return '';
       if (w === '⚠') {
-        return '<span class="who c-__TAG_F__">' +
+        // Clickable only when it carries a fingerprint tail: tapping the
+        // torn stub pops the last 6 chars of the key fingerprint.
+        var attr = fp6 ? ' data-fp6="' + esc(fp6) + '"' : '';
+        return '<span class="who c-__TAG_F__"' + attr + '>' +
           '<svg width="53" height="22" viewBox="0 0 53 22" aria-hidden="true">' +
           '<path class="tagbody" mask="url(#who-hole)" d="' + WHO_TAG_L + '"/>' +
           '<path class="tagcrack" d="' + WHO_CRACK_L + '"/>' +
@@ -1464,14 +1499,9 @@
           // A letter tag already identifies the key/channel: on a key
           // success it replaces the KEY chip instead of duplicating it.
           // A PWD chip on a (password) success stays — it is the alarm.
-          // An unknown key (FFF torn stub) shows the last 6 chars of its
-          // fingerprint in a grey chip right after the stub, so several
-          // unknown keys in one day can be told apart.
-          if (ok && who && method === 'key') {
-            var tag = whoChip(who);
-            if (who === '\u26a0' && fp6) tag += '<span class="mchip">' + esc(fp6) + '</span>';
-            return tag;
-          }
+          // An unknown key (FFF torn stub) hides its fingerprint tail:
+          // click/tap the stub to pop the last 6 chars of the fingerprint.
+          if (ok && who && method === 'key') return whoChip(who, fp6);
           return mtxt(method) + (who ? whoChip(who) : '');
         };
         var rtxt = function (e) {
